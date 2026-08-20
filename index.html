@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>批量记录工具</title>
+</head>
+
+<body>
+  <main class="main p-3 pt-4">
+    <h4 class="mb-3">📊 批量记录工具</h4>
+    <p class="text-muted small mb-3">选择数据表，批量添加 / 删除 / 清空记录</p>
+
+    <div class="mb-3">
+      <label class="form-label">选择数据表</label>
+      <select id='tableSelect' class="form-select"></select>
+    </div>
+
+    <div class="alert alert-light border py-2 mb-3 small" id="recordCount">加载中...</div>
+
+    <div class="card mb-3">
+      <div class="card-body">
+        <h6 class="card-title">➕ 批量添加记录</h6>
+        <div class="d-flex gap-2">
+          <input type="number" id="addCount" class="form-control" value="10" min="1" max="1000" placeholder="数量" />
+          <button class="btn btn-primary flex-shrink-0" type="button" id="btnAddRecords">添加</button>
+        </div>
+        <div class="form-text mt-1">一次性添加指定数量的空记录（1-1000）</div>
+      </div>
+    </div>
+
+    <div class="card mb-3">
+      <div class="card-body">
+        <h6 class="card-title">🗑️ 删除选中记录</h6>
+        <button class="btn btn-warning" type="button" id="btnDeleteSelected">删除选中记录</button>
+        <div class="form-text mt-1">先在表格中选中记录行，再点击删除</div>
+      </div>
+    </div>
+
+    <div class="card mb-3">
+      <div class="card-body">
+        <h6 class="card-title">🧹 清空全部记录</h6>
+        <button class="btn btn-danger" type="button" id="btnClearAll">清空全部记录</button>
+        <div class="form-text mt-1 text-danger">⚠️ 危险操作：删除表中所有记录，不可恢复</div>
+      </div>
+    </div>
+
+    <hr />
+    <p class="text-muted small mb-0">💡 提示：本插件为个人开发，仅供学习参考。请谨慎使用删除功能，建议先备份数据。</p>
+  </main>
+  <script type="module" src="/src/index.ts"></script>
+</body>
+
+</html>
